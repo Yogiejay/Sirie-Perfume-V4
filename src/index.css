@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 30 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 20% 10%;
+    --primary: 43 57% 50%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 40 20% 90%;
+    --secondary-foreground: 30 20% 20%;
+    --muted: 40 15% 93%;
+    --muted-foreground: 30 10% 45%;
+    --accent: 40 33% 94%;
+    --accent-foreground: 30 20% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 18% 84%;
+    --input: 35 18% 84%;
+    --ring: 43 57% 50%;
+    --radius: 0.125rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: theme("fontFamily.body");
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4,h5,h6 {
+    font-family: theme("fontFamily.heading");
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  :focus-visible { outline: 2px solid #B8964E; outline-offset: 3px; }
+  ::selection { background-color: rgba(184,150,78,0.15); color: #1A1410; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #EDE5D6; }
+  ::-webkit-scrollbar-thumb { background: rgba(184,150,78,0.35); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(184,150,78,0.6); }
+}
+
+@layer utilities {
+  .font-display { font-family: theme("fontFamily.heading"); }
+  .tracking-luxury { letter-spacing: 0.22em; }
+  .tracking-brand { letter-spacing: 0.15em; }
+  .text-gold { color: #B8964E; }
+  .bg-gold-btn { background-color: #B8964E; }
+  .border-gold-color { border-color: #B8964E; }
+  .text-ink-muted { color: #7A6A5A; }
+  .aspect-perfume { aspect-ratio: 3 / 4; }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .divider-gold { @apply w-10 h-px mx-auto; background-color: #B8964E; }
+  .divider-gold-left { @apply w-10 h-px; background-color: #B8964E; }
+  .shimmer {
+    background: linear-gradient(90deg, #EDE5D6 25%, #F5F0E8 50%, #EDE5D6 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+  .glass {
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    background: rgba(245,240,232,0.88);
+  }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-150 { animation-delay: 150ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+  .anim-fill { animation-fill-mode: both; }
+}
+
+@layer components {
+  .btn-luxury {
+    @apply font-body text-[11px] tracking-[0.22em] uppercase rounded-none transition-all duration-300 inline-flex items-center justify-center gap-2 cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn-luxury h-12 px-8;
+    background-color: #1A1410;
+    color: #F5F0E8;
+  }
+  .btn-primary:hover { background-color: #B8964E; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-primary-lg {
+    @apply btn-luxury h-14 px-10 text-xs;
+    background-color: #1A1410;
+    color: #F5F0E8;
+  }
+  .btn-primary-lg:hover { background-color: #B8964E; }
+
+  .btn-outline {
+    @apply btn-luxury h-12 px-8 border;
+    border-color: #1A1410;
+    color: #1A1410;
+  }
+  .btn-outline:hover {
+    background-color: #1A1410;
+    color: #F5F0E8;
+  }
+  .btn-outline:active { transform: scale(0.98); }
+
+  .btn-gold {
+    @apply btn-luxury h-12 px-8;
+    background-color: #B8964E;
+    color: white;
+  }
+  .btn-gold:hover { background-color: #8C6F35; }
+
+  .btn-ghost {
+    @apply btn-luxury;
+    color: rgba(26,20,16,0.6);
+  }
+  .btn-ghost:hover { color: #1A1410; }
+
+  .input-luxury {
+    @apply font-body text-sm h-12 rounded-none bg-transparent transition-colors;
+    border: 1px solid rgba(26,20,16,0.2);
+  }
+  .input-luxury:focus {
+    border-color: #B8964E;
+    outline: none;
+    box-shadow: none;
+  }
+  .input-luxury::placeholder { color: rgba(26,20,16,0.35); }
+
+  .section-label { @apply font-body text-[10px] tracking-[0.3em] uppercase text-gold; }
+  .section-heading { @apply font-heading text-4xl md:text-5xl font-light; }
+  .section-heading-lg { @apply font-heading text-5xl md:text-7xl font-light; }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-in 0.4s ease-out; }
+
+/* Zoom image cursor helpers */
+.zoom-in-cursor { cursor: zoom-in; }
+.zoom-out-cursor { cursor: zoom-out; }
+
+/* Quantity input — hide spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* Toast override for luxury brand */
+[data-sonner-toast] { font-family: theme("fontFamily.body") !important; }
